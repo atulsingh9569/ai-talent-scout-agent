@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Aisha Patel",
+    "skills": ["Python", "Machine Learning", "SQL", "Pandas", "Scikit-learn"],
+    "experience": 3,
+    "location": "Bengaluru, India",
+    "summary": "ML-focused Python developer with production analytics experience across recommendation and forecasting systems.",
+    "preferred_roles": ["Machine Learning Engineer", "Python Developer"],
+    "availability": "Open to opportunities",
+    "source": "seed-dataset"
+  },
+  {
+    "name": "Rohan Mehta",
+    "skills": ["Java", "Spring", "SQL", "AWS", "Docker"],
+    "experience": 4,
+    "location": "Pune, India",
+    "summary": "Backend engineer focused on scalable APIs, cloud deployment, and platform reliability.",
+    "preferred_roles": ["Backend Engineer"],
+    "availability": "Available for discussion",
+    "source": "seed-dataset"
+  },
+  {
+    "name": "Neha Sharma",
+    "skills": ["Python", "Deep Learning", "TensorFlow", "SQL", "NLP"],
+    "experience": 2,
+    "location": "Hyderabad, India",
+    "summary": "Applied AI engineer with hands-on NLP and deep learning project delivery experience.",
+    "preferred_roles": ["Machine Learning Engineer", "Data Scientist"],
+    "availability": "Available immediately",
+    "source": "seed-dataset"
+  },
+  {
+    "name": "Vikram Rao",
+    "skills": ["Python", "Machine Learning", "SQL", "AWS", "Data Engineering"],
+    "experience": 5,
+    "location": "Chennai, India",
+    "summary": "Senior data engineer with ML platform experience and strong cloud delivery background.",
+    "preferred_roles": ["Data Engineer", "Machine Learning Engineer"],
+    "availability": "Open to opportunities",
+    "source": "seed-dataset"
+  },
+  {
+    "name": "Sara Khan",
+    "skills": ["JavaScript", "React", "Node.js", "MongoDB", "Communication"],
+    "experience": 3,
+    "location": "Delhi, India",
+    "summary": "Full-stack engineer with strong stakeholder communication and product collaboration experience.",
+    "preferred_roles": ["Frontend Developer", "Full Stack Developer"],
+    "availability": "Available for discussion",
+    "source": "seed-dataset"
+  },
+  {
+    "name": "Aditya Sen",
+    "skills": ["Python", "SQL", "FastAPI", "AWS", "Machine Learning"],
+    "experience": 1,
+    "location": "Kolkata, India",
+    "summary": "Early-career backend and ML developer with API deployment and cloud experimentation experience.",
+    "preferred_roles": ["Python Developer", "Backend Engineer"],
+    "availability": "Open to opportunities",
+    "source": "seed-dataset"
+  },
+  {
+    "name": "Priya Iyer",
+    "skills": ["Python", "NLP", "TensorFlow", "Deep Learning", "SQL"],
+    "experience": 4,
+    "location": "Bengaluru, India",
+    "summary": "NLP specialist building conversational AI systems and text intelligence pipelines for enterprise teams.",
+    "preferred_roles": ["Machine Learning Engineer", "Data Scientist"],
+    "availability": "Available immediately",
+    "source": "seed-dataset"
+  },
+  {
+    "name": "Arjun Desai",
+    "skills": ["Python", "AWS", "Docker", "FastAPI", "SQL"],
+    "experience": 3,
+    "location": "Ahmedabad, India",
+    "summary": "Cloud-native backend engineer with experience deploying ML-adjacent APIs and scalable data services.",
+    "preferred_roles": ["Backend Engineer", "Python Developer"],
+    "availability": "Open to opportunities",
+    "source": "seed-dataset"
+  },
+  {
+    "name": "Kavya Nair",
+    "skills": ["Machine Learning", "Python", "Pandas", "Scikit-learn", "Communication"],
+    "experience": 2,
+    "location": "Kochi, India",
+    "summary": "Data analyst transitioning into ML engineering with strong model experimentation and presentation skills.",
+    "preferred_roles": ["Machine Learning Engineer", "Data Scientist"],
+    "availability": "Available for discussion",
+    "source": "seed-dataset"
+  },
+  {
+    "name": "Manish Verma",
+    "skills": ["Java", "Spring", "AWS", "Docker", "SQL"],
+    "experience": 6,
+    "location": "Noida, India",
+    "summary": "Senior platform engineer experienced in microservices, cloud operations, and distributed backend systems.",
+    "preferred_roles": ["Backend Engineer"],
+    "availability": "Open to opportunities",
+    "source": "seed-dataset"
+  },
+  {
+    "name": "Ishita Gupta",
+    "skills": ["Python", "Machine Learning", "NLP", "FastAPI", "AWS"],
+    "experience": 3,
+    "location": "Gurugram, India",
+    "summary": "ML product engineer combining NLP workflows with production APIs and practical cloud delivery.",
+    "preferred_roles": ["Machine Learning Engineer", "Python Developer"],
+    "availability": "Open to opportunities",
+    "source": "seed-dataset"
+  },
+  {
+    "name": "Rahul Joshi",
+    "skills": ["Data Engineering", "Python", "SQL", "AWS", "Docker"],
+    "experience": 5,
+    "location": "Mumbai, India",
+    "summary": "Data platform specialist building ETL pipelines, warehouse integrations, and analytics infrastructure.",
+    "preferred_roles": ["Data Engineer", "Backend Engineer"],
+    "availability": "Available for discussion",
+    "source": "seed-dataset"
+  },
+  {
+    "name": "Tanvi Bhat",
+    "skills": ["Python", "Deep Learning", "TensorFlow", "Machine Learning", "AWS"],
+    "experience": 4,
+    "location": "Hyderabad, India",
+    "summary": "Computer vision and deep learning engineer with strong experience training and deploying production models.",
+    "preferred_roles": ["Machine Learning Engineer"],
+    "availability": "Available immediately",
+    "source": "seed-dataset"
+  },
+  {
+    "name": "Siddharth Malhotra",
+    "skills": ["React", "Node.js", "MongoDB", "Communication", "AWS"],
+    "experience": 3,
+    "location": "Jaipur, India",
+    "summary": "Product-minded full-stack developer comfortable working across frontend delivery and backend integration.",
+    "preferred_roles": ["Full Stack Developer", "Frontend Developer"],
+    "availability": "Open to opportunities",
+    "source": "seed-dataset"
+  },
+  {
+    "name": "Meera Krishnan",
+    "skills": ["Python", "Pandas", "SQL", "Machine Learning", "Data Engineering"],
+    "experience": 3,
+    "location": "Chennai, India",
+    "summary": "Analytics engineer with strong Python foundations and experience turning datasets into deployable ML insights.",
+    "preferred_roles": ["Data Scientist", "Machine Learning Engineer"],
+    "availability": "Available for discussion",
+    "source": "seed-dataset"
+  },
+  {
+    "name": "Devansh Kapoor",
+    "skills": ["FastAPI", "Python", "SQL", "Docker", "Communication"],
+    "experience": 2,
+    "location": "Delhi, India",
+    "summary": "API-first software engineer focused on clean service design, developer tooling, and reliable backend workflows.",
+    "preferred_roles": ["Python Developer", "Backend Engineer"],
+    "availability": "Open to opportunities",
+    "source": "seed-dataset"
+  },
+  {
+    "name": "Ananya Bose",
+    "skills": ["NLP", "Python", "Machine Learning", "Deep Learning", "SQL"],
+    "experience": 5,
+    "location": "Kolkata, India",
+    "summary": "Senior applied scientist specializing in language models, text ranking, and semantic search experiences.",
+    "preferred_roles": ["Data Scientist", "Machine Learning Engineer"],
+    "availability": "Available immediately",
+    "source": "seed-dataset"
+  },
+  {
+    "name": "Harsh Kulkarni",
+    "skills": ["AWS", "Docker", "Python", "Data Engineering", "SQL"],
+    "experience": 4,
+    "location": "Pune, India",
+    "summary": "Infrastructure-savvy data engineer supporting model training pipelines and production-grade cloud environments.",
+    "preferred_roles": ["Data Engineer", "Backend Engineer"],
+    "availability": "Open to opportunities",
+    "source": "seed-dataset"
+  }
+]
