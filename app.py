@@ -234,6 +234,59 @@ def _inject_styles() -> None:
             box-shadow: 0 18px 55px rgba(15, 23, 42, 0.08);
             margin-bottom: 1rem;
         }
+        .detail-card {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(203, 213, 225, 0.85);
+            border-radius: 18px;
+            padding: 0.95rem 1rem;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+            margin-bottom: 0.9rem;
+        }
+        .detail-title {
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #2563eb;
+            margin-bottom: 0.55rem;
+            font-weight: 700;
+        }
+        .detail-body {
+            color: #0f172a;
+            font-size: 0.96rem;
+            line-height: 1.5;
+        }
+        .score-grid-note {
+            color: #64748b;
+            font-size: 0.88rem;
+            margin-top: -0.2rem;
+            margin-bottom: 0.65rem;
+        }
+        .score-card {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(203, 213, 225, 0.8);
+            border-radius: 18px;
+            padding: 0.95rem 1rem;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+            margin-bottom: 0.85rem;
+        }
+        .score-label {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #64748b;
+            margin-bottom: 0.35rem;
+            font-weight: 700;
+        }
+        .score-value {
+            font-size: 2rem;
+            line-height: 1;
+            color: #0f172a;
+            font-weight: 700;
+        }
+        .score-subtle {
+            font-size: 0.9rem;
+            color: #475569;
+        }
         </style>
         """,
         unsafe_allow_html=True,
@@ -280,6 +333,32 @@ def _render_step(title: str, copy: str) -> None:
         <div class="step-card">
             <div class="step-title">{title}</div>
             <div class="step-copy">{copy}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def _render_detail_block(title: str, body: str) -> None:
+    st.markdown(
+        f"""
+        <div class="detail-card">
+            <div class="detail-title">{title}</div>
+            <div class="detail-body">{body}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def _render_score_card(label: str, value: str, subtle: str | None = None) -> None:
+    subtle_html = f'<div class="score-subtle">{subtle}</div>' if subtle else ""
+    st.markdown(
+        f"""
+        <div class="score-card">
+            <div class="score-label">{label}</div>
+            <div class="score-value">{value}</div>
+            {subtle_html}
         </div>
         """,
         unsafe_allow_html=True,
@@ -553,44 +632,87 @@ if "latest_results" in st.session_state and "latest_jd" in st.session_state:
                 f"#{index} {candidate['name']} | Final Score: {candidate['final_score']}",
                 expanded=index == 1,
             ):
-                metric_col1, metric_col2, metric_col3, metric_col4 = st.columns(4)
-                metric_col1.metric("Match Score", candidate["match_score"])
-                metric_col2.metric("Interest Score", candidate["interest_score"])
-                metric_col3.metric("Interest Level", candidate["interest_level"])
-                metric_col4.metric("Experience", candidate["experience"])
-                score_row_1, score_row_2, score_row_3 = st.columns(3)
-                score_row_1.metric("Semantic Score", candidate["semantic_score"])
-                score_row_2.metric("Domain Score", candidate["domain_score"])
-                score_row_3.metric("Feedback Signal", candidate["feedback_signal"])
+                st.caption(
+                    f"{candidate['location'] or 'Location not provided'} | {candidate['experience']} years experience | {candidate['availability'] or 'Availability not provided'}"
+                )
 
-                st.write(f"Explanation: {candidate['explanation']}")
-                st.write(f"Matched skills: {_format_items(candidate['matched_skills'], 'None')}")
-                st.write(f"Missing skills: {_format_items(candidate['missing_skills'], 'None')}")
-                st.write(f"Location: {candidate['location'] or 'Not provided'}")
-                st.write(f"Availability: {candidate['availability'] or 'Not provided'}")
-                st.write(f"Source: {candidate['source']}")
-                st.write(f"Profile summary: {candidate['summary'] or 'No summary available'}")
+                metric_col1, metric_col2, metric_col3, metric_col4 = st.columns(4, gap="medium")
+                with metric_col1:
+                    _render_score_card("Match Score", f"{candidate['match_score']:.2f}")
+                with metric_col2:
+                    _render_score_card("Interest Score", f"{candidate['interest_score']:.2f}")
+                with metric_col3:
+                    _render_score_card("Interest Level", candidate["interest_level"])
+                with metric_col4:
+                    _render_score_card("Experience", f"{candidate['experience']:.1f} yrs")
 
-                if candidate["matched_details"]:
-                    st.write("Semantic match details:")
-                    for detail in candidate["matched_details"]:
-                        st.markdown(
-                            f"- `{detail['required_skill']}` matched with `{detail['candidate_skill']}` via **{detail['match_type']}** signal"
+                st.markdown(
+                    '<div class="score-grid-note">Supporting signals used in the ranking model.</div>',
+                    unsafe_allow_html=True,
+                )
+                score_row_1, score_row_2, score_row_3 = st.columns(3, gap="medium")
+                with score_row_1:
+                    _render_score_card("Semantic Score", f"{candidate['semantic_score']:.2f}")
+                with score_row_2:
+                    _render_score_card("Domain Score", f"{candidate['domain_score']:.2f}")
+                with score_row_3:
+                    _render_score_card("Feedback Signal", f"{candidate['feedback_signal']:.2f}")
+
+                left_detail_col, right_detail_col = st.columns([1, 1], gap="large")
+
+                with left_detail_col:
+                    _render_detail_block("Recruiter Summary", candidate["explanation"])
+                    _render_detail_block(
+                        "Candidate Profile",
+                        "<br>".join(
+                            [
+                                f"<strong>Source:</strong> {candidate['source']}",
+                                f"<strong>Preferred roles:</strong> {_format_items(candidate['preferred_roles'], 'Not provided')}",
+                                f"<strong>Summary:</strong> {candidate['summary'] or 'No summary available'}",
+                            ]
+                        ),
+                    )
+                    _render_detail_block(
+                        "Skill Match",
+                        "<br>".join(
+                            [
+                                f"<strong>Matched skills:</strong> {_format_items(candidate['matched_skills'], 'None')}",
+                                f"<strong>Missing skills:</strong> {_format_items(candidate['missing_skills'], 'None')}",
+                            ]
+                        ),
+                    )
+
+                with right_detail_col:
+                    if candidate["matched_details"]:
+                        semantic_lines = "<br>".join(
+                            [
+                                f"<strong>{detail['required_skill']}</strong> matched with {detail['candidate_skill']} via {detail['match_type']} signal"
+                                for detail in candidate["matched_details"]
+                            ]
                         )
+                    else:
+                        semantic_lines = "No semantic match details available."
+                    _render_detail_block("Semantic Match Details", semantic_lines)
 
-                st.write("Simulated outreach")
-                for message in candidate["conversation"]:
-                    st.markdown(f"**{message['speaker']}:** {message['message']}")
+                    conversation_lines = "<br><br>".join(
+                        [
+                            f"<strong>{message['speaker']}:</strong> {message['message']}"
+                            for message in candidate["conversation"]
+                        ]
+                    )
+                    _render_detail_block("Simulated Outreach", conversation_lines)
 
-                feedback_col1, feedback_col2 = st.columns([1, 2])
+                st.markdown("#### Recruiter Decision")
+                feedback_col1, feedback_col2 = st.columns([1, 2], gap="medium")
                 verdict = feedback_col1.selectbox(
-                    f"Recruiter verdict for {candidate['name']}",
+                    f"Verdict for {candidate['name']}",
                     ["Shortlist", "Maybe", "Reject"],
                     key=f"verdict_{candidate['name']}",
                 )
                 notes = feedback_col2.text_input(
                     f"Notes for {candidate['name']}",
                     key=f"notes_{candidate['name']}",
+                    placeholder="Add recruiter notes, follow-up ideas, or concerns...",
                 )
                 if st.button(f"Save Feedback for {candidate['name']}", key=f"save_{candidate['name']}"):
                     append_feedback(MEMORY_FILE, candidate["name"], verdict, notes)
